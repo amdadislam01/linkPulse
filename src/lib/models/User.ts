@@ -14,6 +14,11 @@ const UserSchema = new mongoose.Schema({
     type: String,
     required: [true, 'Please provide a password'],
   },
+  plan: {
+    type: String,
+    enum: ['free', 'pro'],
+    default: 'free',
+  },
   createdAt: {
     type: Date,
     default: Date.now,
