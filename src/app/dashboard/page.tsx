@@ -68,6 +68,28 @@ export default function DashboardPage() {
         setOriginalUrl("");
         setCustomAlias("");
         fetchLinks();
+      } else if (res.status === 403) {
+        Swal.fire({
+          title: "Limit Reached!",
+          text: "You've used all 5 of your free pulses. Ready to go unlimited?",
+          icon: "info",
+          showCancelButton: true,
+          confirmButtonText: "Upgrade to Pro",
+          cancelButtonText: "Maybe Later",
+          background: "#0d001a",
+          color: "#fff",
+          confirmButtonColor: "#C77DFF",
+          cancelButtonColor: "rgba(255,255,255,0.05)",
+          customClass: {
+            popup: "glass-card border border-white/10 backdrop-blur-3xl",
+            confirmButton: "btn-primary !px-8 !py-3 !rounded-xl",
+            cancelButton: "px-8 py-3 rounded-xl text-white/40 hover:bg-white/5 transition-all"
+          }
+        }).then((result) => {
+          if (result.isConfirmed) {
+            router.push("/pricing");
+          }
+        });
       } else {
         toast.error(data.message || "Failed to shorten link");
       }
@@ -154,7 +176,7 @@ export default function DashboardPage() {
               animate={{ opacity: 1, y: 0 }}
               className="text-3xl sm:text-5xl md:text-6xl font-black text-white mb-4 tracking-tighter"
             >
-              Links <span className="text-gradient">Dashboard</span>
+              <span className="text-gradient">Dashboard</span>
             </motion.h1>
             <motion.p 
               initial={{ opacity: 0, y: 20 }}
@@ -255,7 +277,10 @@ export default function DashboardPage() {
                 <p className="text-white/80 text-sm relative z-10 leading-relaxed">
                   Get deeper insights, custom domains, and branded links with LinkPulse Pro.
                 </p>
-                <button className="mt-6 px-6 py-2.5 bg-white text-indigo-velvet font-bold rounded-xl text-sm hover:bg-white/90 transition-colors relative z-10">
+                <button 
+                  onClick={() => router.push("/pricing")}
+                  className="mt-6 px-6 py-2.5 bg-white text-indigo-velvet font-bold rounded-xl text-sm hover:bg-white/90 transition-colors relative z-10"
+                >
                   See Pricing
                 </button>
               </div>
