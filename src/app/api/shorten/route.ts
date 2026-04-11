@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth/next";
 import { nanoid } from "nanoid";
 import dbConnect from "@/lib/db";
 import Link from "@/lib/models/Link";
+import User from "@/lib/models/User";
 import { authOptions } from "../auth/[...nextauth]/route";
 
 export async function POST(req: Request) {
@@ -21,6 +22,20 @@ export async function POST(req: Request) {
 
     await dbConnect();
 
+    // Check link limit for free users
+    const userId = (session.user as any).id;
+    const user = await User.findById(userId);
+    
+    if (user?.plan !== 'pro') {
+      const linkCount = await Link.countDocuments({ userId });
+      if (linkCount >= 5) {
+        return NextResponse.json(
+          { message: "You have reached the limit of 5 free links. Please upgrade to Pro for unlimited links." },
+          { status: 403 }
+        );
+      }
+    }
+
     // Check if custom alias is already taken
     if (customAlias) {
       const existingAlias = await Link.findOne({ shortCode: customAlias });
@@ -32,7 +47,7 @@ export async function POST(req: Request) {
     const shortCode = customAlias || nanoid(6);
 
     const newLink = await Link.create({
-      userId: (session.user as any).id,
+      userId,
       originalUrl,
       shortCode,
     });
