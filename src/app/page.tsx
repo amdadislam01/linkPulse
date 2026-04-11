@@ -27,11 +27,11 @@ export default function Home() {
               <PricingCard 
                 title="Free"
                 price="$0"
-                features={["50 links every month", "Basic stats", "QR Codes", "Standard Support"]}
+                features={["5 links total", "Basic stats", "QR Codes", "Standard Support"]}
               />
               <PricingCard 
                 title="Pro"
-                price="$19"
+                price="$9.99"
                 highlight={true}
                 features={["Unlimited everything", "Full analytics", "Custom aliases", "Your own domain", "Priority Support"]}
               />
