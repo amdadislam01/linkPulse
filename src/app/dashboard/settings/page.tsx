@@ -4,8 +4,8 @@ import { useState } from "react";
 import { useSession } from "next-auth/react";
 import { motion } from "framer-motion";
 import { toast } from "react-hot-toast";
-import { User, Shield, Bell, HardDrive, Save, Loader2, Key, Mail, Calendar } from "lucide-react";
-import Navbar from "@/components/Navbar";
+import { User, Shield, Bell, HardDrive, Save, Loader2, Key, Mail, Calendar, Settings } from "lucide-react";
+
 
 export default function SettingsPage() {
   const { data: session, update } = useSession();
@@ -80,66 +80,64 @@ export default function SettingsPage() {
     { id: "billing", label: "Billing", icon: HardDrive },
   ];
   return (
-    <div className="min-h-screen pb-20 relative overflow-hidden">
-      {/* glowy background accents */}
-      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] bg-mauve-magic/10 blur-[120px] rounded-full animate-float" />
-        <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-indigo-velvet/10 blur-[120px] rounded-full animate-float" style={{ animationDelay: "-5s" }} />
-      </div>
-
-      <Navbar />
-
-      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32">
-
-        <header className="mb-12">
+    <div className="space-y-10 pb-20">
+      <header className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/5 pb-10">
+        <div>
+          <div className="flex items-center gap-3 mb-4">
+            <div className="px-3 py-1 rounded-full bg-mauve-magic/10 border border-mauve-magic/20 flex items-center gap-2">
+              <Settings size={14} className="text-mauve-magic" />
+              <span className="text-[10px] font-black text-mauve-magic uppercase tracking-widest">Pulse Preferences</span>
+            </div>
+          </div>
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl font-black text-white mb-2 tracking-tighter"
+            className="text-4xl sm:text-5xl font-black text-white tracking-tighter lowercase mb-2"
           >
-            Account Settings
+            Account<span className="text-mauve-magic capitalize">Settings</span>
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-white/40 font-medium"
+            className="text-white/40 font-bold tracking-tight"
           >
-            Keep your profile and security details up to date.
+            Manage your pulse profile and security details.
           </motion.p>
-        </header>
+        </div>
+      </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* settings navigation menu */}
-          <motion.div 
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2 }}
-            className="lg:col-span-3 flex lg:flex-col gap-2 overflow-x-auto pb-4 lg:pb-0 no-scrollbar"
-          >
-            {tabs.map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-3 px-6 lg:px-4 py-3 rounded-2xl font-bold transition-all whitespace-nowrap lg:w-full ${
-                  activeTab === tab.id 
-                    ? "bg-mauve-magic text-white shadow-lg shadow-mauve-magic/20" 
-                    : "text-white/40 hover:text-white hover:bg-white/5"
-                }`}
-              >
-                <tab.icon size={20} />
-                {tab.label}
-              </button>
-            ))}
-          </motion.div>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* settings navigation menu */}
+        <motion.div 
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.2 }}
+          className="lg:col-span-3 flex lg:flex-col gap-2 overflow-x-auto pb-4 lg:pb-0 no-scrollbar"
+        >
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex items-center gap-3 px-6 lg:px-4 py-3 rounded-2xl font-bold transition-all whitespace-nowrap lg:w-full ${
+                activeTab === tab.id 
+                  ? "bg-mauve-magic text-white shadow-lg shadow-mauve-magic/20" 
+                  : "text-white/40 hover:text-white hover:bg-white/5"
+              }`}
+            >
+              <tab.icon size={20} />
+              {tab.label}
+            </button>
+          ))}
+        </motion.div>
 
-          {/* main settings content */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="lg:col-span-9"
-          >
+        {/* main settings content */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="lg:col-span-9"
+        >
             <div className="glass-card p-6 md:p-12">
               {activeTab === "profile" && (
                 <div className="space-y-12">
@@ -296,7 +294,6 @@ export default function SettingsPage() {
           </motion.div>
         </div>
 
-      </main>
     </div>
   );
 }
