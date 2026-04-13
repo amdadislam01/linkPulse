@@ -5,38 +5,7 @@ import { Check, Sparkles, Zap, Shield, BarChart3, Globe, Cpu } from "lucide-reac
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useRouter } from "next/navigation";
-
-const plans = [
-  {
-    name: "Free",
-    price: "$0",
-    description: "Perfect for personal use and small projects.",
-    features: [
-      "Up to 5 Short Links",
-      "Basic Analytics",
-      "Standard Support",
-      "Link Pulse Branding",
-    ],
-    buttonText: "Current Plan",
-    highlight: false,
-  },
-  {
-    name: "Pro",
-    price: "$9.99",
-    period: "/month",
-    description: "For creators and professionals who need more.",
-    features: [
-      "Unlimited Short Links",
-      "Advanced Analytics",
-      "Custom Aliases",
-      "Priority Support",
-      "Custom Domains",
-      "No Branding",
-    ],
-    buttonText: "Go Premium",
-    highlight: true,
-  },
-];
+import { siteContent } from "@/lib/siteContent";
 
 export default function PricingPage() {
   const router = useRouter();
@@ -82,7 +51,7 @@ export default function PricingPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {plans.map((plan, index) => (
+            {siteContent.pricing.plans.map((plan, index) => (
               <motion.div
                 key={plan.name}
                 initial={{ opacity: 0, x: index === 0 ? -20 : 20 }}
@@ -139,34 +108,30 @@ export default function PricingPage() {
           {/* Features Grid */}
           <div className="mt-32">
             <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-5xl font-black tracking-tight mb-4">Why Go Premium?</h2>
-              <p className="text-white/40">Unlock the full power of LinkPulse with our Pro features.</p>
+              <h2 className="text-3xl md:text-5xl font-black tracking-tight mb-4">{siteContent.pricing.whyTitle}</h2>
+              <p className="text-white/40">{siteContent.pricing.whySubtitle}</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[
-                { icon: Zap, title: "Instant Shortening", desc: "Shorten links in a heartbeat with our high-speed infrastructure." },
-                { icon: BarChart3, title: "Deep Analytics", desc: "Know your audience better with advanced visitor tracking." },
-                { icon: Shield, title: "Secure Links", desc: "All links are scanned and protected by our security pulse." },
-                { icon: Globe, title: "Global Reach", desc: "Fast redirection times from anywhere in the world." },
-                { icon: Cpu, title: "API Access", desc: "Integrate LinkPulse directly into your existing workflow." },
-                { icon: Sparkles, title: "Custom Branding", desc: "Use your own domains and remove all LinkPulse branding." },
-              ].map((feature, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="p-8 rounded-3xl bg-white/5 border border-white/10 hover:border-white/20 transition-all group"
-                >
-                  <div className="w-12 h-12 rounded-2xl bg-mauve-magic/10 flex items-center justify-center text-mauve-magic mb-6 group-hover:scale-110 group-hover:bg-mauve-magic/20 transition-all">
-                    <feature.icon size={24} />
-                  </div>
-                  <h4 className="text-xl font-bold mb-2">{feature.title}</h4>
-                  <p className="text-white/40 leading-relaxed text-sm">{feature.desc}</p>
-                </motion.div>
-              ))}
+              {siteContent.pricing.features.map((feature, index) => {
+                const Icon = [Zap, BarChart3, Shield, Globe, Cpu, Sparkles][index];
+                return (
+                  <motion.div
+                    key={feature.title}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="p-8 rounded-3xl bg-white/5 border border-white/10 hover:border-white/20 transition-all group"
+                  >
+                    <div className="w-12 h-12 rounded-2xl bg-mauve-magic/10 flex items-center justify-center text-mauve-magic mb-6 group-hover:scale-110 group-hover:bg-mauve-magic/20 transition-all">
+                      <Icon size={24} />
+                    </div>
+                    <h4 className="text-xl font-bold mb-2">{feature.title}</h4>
+                    <p className="text-white/40 leading-relaxed text-sm">{feature.desc}</p>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </div>
