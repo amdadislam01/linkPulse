@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { Activity, Mail, Globe, ArrowUpRight } from "lucide-react";
+import { Activity, Globe, ArrowUpRight } from "lucide-react";
+import { siteContent } from "@/lib/siteContent";
 
 const GithubIcon = ({ size = 18, className = "" }: { size?: number; className?: string }) => (
   <svg viewBox="0 0 24 24" width={size} height={size} className={className} stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7a3.37 3.37 0 0 0-.94 2.58V22"></path></svg>
@@ -16,35 +16,7 @@ const LinkedinIcon = ({ size = 18, className = "" }: { size?: number; className?
   <svg viewBox="0 0 24 24" width={size} height={size} className={className} stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
 );
 
-const footerLinks = [
-  {
-    title: "Product",
-    links: [
-      { name: "Features", href: "#" },
-      { name: "Pricing", href: "#pricing" },
-      { name: "Analytics", href: "#" },
-      { name: "Custom Domains", href: "#" },
-    ],
-  },
-  {
-    title: "Resources",
-    links: [
-      { name: "Documentation", href: "#" },
-      { name: "API Reference", href: "#" },
-      { name: "Support", href: "#" },
-      { name: "Blog", href: "#" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { name: "About", href: "#" },
-      { name: "Careers", href: "#" },
-      { name: "Privacy", href: "#" },
-      { name: "Terms", href: "#" },
-    ],
-  },
-];
+const footerLinks = siteContent.footer.sections;
 
 const socials = [
   { icon: TwitterIcon, href: "#", name: "Twitter" },
@@ -73,7 +45,7 @@ export default function Footer() {
             </Link>
             
             <p className="text-white/40 text-sm leading-relaxed max-w-xs">
-              The smartest way to shorten, track, and manage your links. Built to give you clear insights into every click.
+              {siteContent.footer.description}
             </p>
             
             <div className="flex items-center gap-4">
@@ -119,23 +91,23 @@ export default function Footer() {
         <div className="mt-20 pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-6">
           <div className="flex items-center gap-6">
             <p className="text-white/20 text-xs font-medium">
-              © 2026 LinkPulse. All rights reserved.
+              © {siteContent.footer.legalYear} {siteContent.footer.legalName}. All rights reserved.
             </p>
             <div className="flex items-center gap-2 text-white/20 text-xs text-center">
               <Globe size={12} />
-              <span>Dhaka, Bangladesh</span>
+              <span>{siteContent.footer.location}</span>
             </div>
           </div>
           
           <div className="flex items-center gap-8">
             <Link href="#" className="text-xs font-bold text-white/20 hover:text-white transition-colors">
-              System Status
+              {siteContent.footer.statusLabel}
             </Link>
             <Link href="#" className="text-xs font-bold text-white/20 hover:text-white transition-colors">
-              Privacy
+              {siteContent.footer.privacyLabel}
             </Link>
             <Link href="#" className="text-xs font-bold text-white/20 hover:text-white transition-colors">
-              Terms
+              {siteContent.footer.termsLabel}
             </Link>
           </div>
         </div>
