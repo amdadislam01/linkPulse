@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { toast } from "react-hot-toast";
 import { ArrowRight, Loader2, Activity, User, Mail, Lock, Sparkles } from "lucide-react";
+import { siteContent } from "@/lib/siteContent";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -61,21 +62,21 @@ export default function SignupPage() {
             <Activity className="text-white w-8 h-8" />
           </Link>
           <h1 className="text-3xl md:text-4xl font-black text-white mb-3 tracking-tighter">
-            Join the <span className="text-gradient">Pulse</span>
+            {siteContent.auth.signup.title}
           </h1>
-          <p className="text-white/40 font-medium">Create your account and start shortening.</p>
+          <p className="text-white/40 font-medium">{siteContent.auth.signup.subtitle}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-2">
-            <label className="text-[10px] uppercase font-bold tracking-widest text-white/40 ml-1">Full Name</label>
+            <label className="text-[10px] uppercase font-bold tracking-widest text-white/40 ml-1">{siteContent.auth.signup.nameLabel}</label>
             <div className="relative group/input">
               <User className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30 group-focus-within/input:text-mauve-magic transition-colors" size={18} />
               <input
                 type="text"
                 required
                 className="input-field w-full !pl-12"
-                placeholder="John Doe"
+                placeholder={siteContent.auth.signup.namePlaceholder}
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               />
@@ -83,14 +84,14 @@ export default function SignupPage() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-[10px] uppercase font-bold tracking-widest text-white/40 ml-1">Email Address</label>
+            <label className="text-[10px] uppercase font-bold tracking-widest text-white/40 ml-1">{siteContent.auth.signup.emailLabel}</label>
             <div className="relative group/input">
               <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30 group-focus-within/input:text-mauve-magic transition-colors" size={18} />
               <input
                 type="email"
                 required
                 className="input-field w-full !pl-12"
-                placeholder="name@example.com"
+                placeholder={siteContent.auth.signup.emailPlaceholder}
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               />
@@ -98,14 +99,14 @@ export default function SignupPage() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-[10px] uppercase font-bold tracking-widest text-white/40 ml-1">Password</label>
+            <label className="text-[10px] uppercase font-bold tracking-widest text-white/40 ml-1">{siteContent.auth.signup.passwordLabel}</label>
             <div className="relative group/input">
               <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30 group-focus-within/input:text-mauve-magic transition-colors" size={18} />
               <input
                 type="password"
                 required
                 className="input-field w-full !pl-12"
-                placeholder="Pick something strong"
+                placeholder={siteContent.auth.signup.passwordPlaceholder}
                 value={formData.password}
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
               />
@@ -119,16 +120,16 @@ export default function SignupPage() {
           >
             <span className="relative z-10 flex items-center justify-center gap-2">
               {loading ? <Loader2 className="animate-spin" size={20} /> : (
-                <>Create Account <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" /></>
+                <>{siteContent.auth.signup.submitButton} <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" /></>
               )}
             </span>
           </button>
         </form>
 
         <p className="text-center mt-10 text-white/40 font-medium text-sm">
-          Already a member?{" "}
+          {siteContent.auth.signup.alternateMessage}{" "}
           <Link href="/login" className="text-white hover:text-mauve-magic transition-colors font-bold underline underline-offset-4">
-            Log in now
+            {siteContent.auth.signup.alternateAction}
           </Link>
         </p>
       </motion.div>
