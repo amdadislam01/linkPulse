@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Link2, MousePointer2, TrendingUp, Zap } from "lucide-react";
+import { Link2, MousePointer2, TrendingUp, Zap, BarChart } from "lucide-react";
 
 interface AnalyticsProps {
   stats: {
@@ -19,7 +19,8 @@ export default function AnalyticsOverview({ stats }: AnalyticsProps) {
       icon: Link2,
       color: "text-blue-400",
       bg: "bg-blue-400/10",
-      glow: "group-hover:shadow-blue-500/20",
+      border: "border-blue-500/20",
+      glow: "shadow-blue-500/10",
     },
     {
       label: "Total Clicks",
@@ -27,50 +28,52 @@ export default function AnalyticsOverview({ stats }: AnalyticsProps) {
       icon: MousePointer2,
       color: "text-mauve-magic",
       bg: "bg-mauve-magic/10",
-      glow: "group-hover:shadow-purple-500/20",
+      border: "border-purple-500/20",
+      glow: "shadow-purple-500/10",
     },
     {
       label: "Avg. Clicks",
       value: stats.totalLinks > 0 ? (stats.totalClicks / stats.totalLinks).toFixed(1) : 0,
-      icon: TrendingUp,
+      icon: BarChart,
       color: "text-green-400",
       bg: "bg-green-400/10",
-      glow: "group-hover:shadow-green-500/20",
+      border: "border-green-500/20",
+      glow: "shadow-green-500/10",
     },
     {
-      label: "Top Link",
+      label: "Top Pulse",
       value: stats.mostClicked || "N/A",
-      icon: Zap,
+      icon: TrendingUp,
       color: "text-yellow-400",
       bg: "bg-yellow-400/10",
-      glow: "group-hover:shadow-yellow-500/20",
+      border: "border-yellow-500/20",
+      glow: "shadow-yellow-500/10",
     },
   ];
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
       {items.map((item, index) => (
         <motion.div
           key={item.label}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: index * 0.1, duration: 0.5 }}
-          className={`group glass-card relative overflow-hidden p-6 hover:border-white/20 ${item.glow}`}
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: index * 0.1, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className={`group glass-card relative overflow-hidden p-8 hover:border-white/20 transition-all duration-500 border ${item.border} ${item.glow}`}
         >
           {/* subtle corner glow on hover */}
-          <div className={`absolute -right-4 -top-4 w-24 h-24 rounded-full blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 ${item.bg}`} />
+          <div className={`absolute -right-6 -top-6 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-30 transition-opacity duration-700 ${item.bg}`} />
           
-          <div className="relative flex flex-col gap-4">
-
-            <div className={`w-12 h-12 ${item.bg} rounded-2xl flex items-center justify-center border border-white/5 transition-transform duration-500 group-hover:rotate-12`}>
-              <item.icon className={item.color} size={24} />
+          <div className="relative flex flex-col gap-6">
+            <div className={`w-14 h-14 ${item.bg} rounded-2xl flex items-center justify-center border ${item.border} transition-all duration-500 group-hover:scale-110 group-hover:-rotate-12 group-hover:shadow-lg`}>
+              <item.icon className={item.color} size={28} />
             </div>
             
-            <div>
-              <p className="text-white/40 text-[10px] font-bold uppercase tracking-widest mb-1">
+            <div className="space-y-1">
+              <p className="text-white/20 text-[10px] font-black uppercase tracking-[0.2em] mb-1">
                 {item.label}
               </p>
-              <h4 className="text-2xl font-black text-white tracking-tight">
+              <h4 className="text-3xl font-black text-white tracking-tighter">
                 {typeof item.value === "number" ? (
                    <motion.span
                      initial={{ opacity: 0 }}
@@ -79,7 +82,7 @@ export default function AnalyticsOverview({ stats }: AnalyticsProps) {
                      {item.value.toLocaleString()}
                    </motion.span>
                 ) : (
-                  item.value
+                  <span className="text-lg truncate block max-w-full text-mauve-magic">{item.value}</span>
                 )}
               </h4>
             </div>
