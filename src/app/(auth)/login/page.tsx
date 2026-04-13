@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { signIn } from "next-auth/react";
+import { signIn, getSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { toast } from "react-hot-toast";
 import { LogIn, Loader2, Activity, Mail, Lock, Sparkles } from "lucide-react";
+import { siteContent } from "@/lib/siteContent";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -31,7 +32,16 @@ export default function LoginPage() {
         toast.error(res.error);
       } else {
         toast.success("Logged in successfully!");
-        router.push("/dashboard");
+        
+        // Fetch session to check role
+        const session = await getSession();
+        
+        if (session?.user?.role === "admin") {
+          router.push("/admin/dashboard");
+        } else {
+          router.push("/dashboard");
+        }
+        
         router.refresh();
       }
     } catch (error) {
@@ -60,21 +70,21 @@ export default function LoginPage() {
             <Activity className="text-white w-8 h-8" />
           </Link>
           <h1 className="text-3xl md:text-4xl font-black text-white mb-3 tracking-tighter">
-            Welcome <span className="text-gradient">Back</span>
+            {siteContent.auth.login.title}
           </h1>
-          <p className="text-white/40 font-medium">Log in to manage your link pulses.</p>
+          <p className="text-white/40 font-medium">{siteContent.auth.login.subtitle}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-2">
-            <label className="text-[10px] uppercase font-bold tracking-widest text-white/40 ml-1">Email Address</label>
+            <label className="text-[10px] uppercase font-bold tracking-widest text-white/40 ml-1">{siteContent.auth.login.emailLabel}</label>
             <div className="relative group/input">
               <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30 group-focus-within/input:text-mauve-magic transition-colors" size={18} />
               <input
                 type="email"
                 required
                 className="input-field w-full !pl-12"
-                placeholder="name@example.com"
+                placeholder={siteContent.auth.login.emailPlaceholder}
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               />
@@ -83,8 +93,8 @@ export default function LoginPage() {
 
           <div className="space-y-2">
             <div className="flex justify-between items-end">
-              <label className="text-[10px] uppercase font-bold tracking-widest text-white/40 ml-1">Password</label>
-              <Link href="#" className="text-[10px] uppercase font-bold tracking-widest text-mauve-magic hover:text-white transition-colors">Forgot?</Link>
+              <label className="text-[10px] uppercase font-bold tracking-widest text-white/40 ml-1">{siteContent.auth.login.passwordLabel}</label>
+              <Link href="#" className="text-[10px] uppercase font-bold tracking-widest text-mauve-magic hover:text-white transition-colors">{siteContent.auth.login.forgotLabel}</Link>
             </div>
             <div className="relative group/input">
               <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30 group-focus-within/input:text-mauve-magic transition-colors" size={18} />
@@ -92,7 +102,7 @@ export default function LoginPage() {
                 type="password"
                 required
                 className="input-field w-full !pl-12"
-                placeholder="••••••••"
+                placeholder={siteContent.auth.login.passwordPlaceholder}
                 value={formData.password}
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
               />
@@ -106,16 +116,16 @@ export default function LoginPage() {
           >
             <span className="relative z-10 flex items-center justify-center gap-2">
               {loading ? <Loader2 className="animate-spin" size={20} /> : (
-                <>Sign into Pulse <Sparkles size={18} className="group-hover:rotate-12 transition-transform" /></>
+                <>{siteContent.auth.login.submitButton} <Sparkles size={18} className="group-hover:rotate-12 transition-transform" /></>
               )}
             </span>
           </button>
         </form>
 
         <p className="text-center mt-10 text-white/40 font-medium text-sm">
-          New to LinkPulse?{" "}
+          {siteContent.auth.login.alternateMessage}{" "}
           <Link href="/signup" className="text-white hover:text-mauve-magic transition-colors font-bold underline underline-offset-4">
-            Create an account
+            {siteContent.auth.login.alternateAction}
           </Link>
         </p>
       </motion.div>
