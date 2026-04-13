@@ -5,7 +5,7 @@ import User from "@/lib/models/User";
 
 export async function POST(req: Request) {
   try {
-    const { name, email, password } = await req.json();
+    const { name, email, password, secretCode } = await req.json();
 
     if (!name || !email || !password) {
       return NextResponse.json(
@@ -27,10 +27,13 @@ export async function POST(req: Request) {
 
     const hashedPassword = await bcrypt.hash(password, 12);
 
+    const role = (process.env.ADMIN_SECRET_CODE && secretCode === process.env.ADMIN_SECRET_CODE) ? "admin" : "user";
+
     const newUser = await User.create({
       name,
       email,
       password: hashedPassword,
+      role,
     });
 
     return NextResponse.json(
