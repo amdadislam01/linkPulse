@@ -38,6 +38,7 @@ export const authOptions = {
           id: user._id.toString(),
           email: user.email,
           name: user.name,
+          role: user.role,
         };
       },
     }),
@@ -49,15 +50,32 @@ export const authOptions = {
     signIn: "/login",
   },
   callbacks: {
-    async jwt({ token, user }: any) {
+    async jwt({ token, user, trigger, session }: any) {
       if (user) {
         token.id = user.id;
+        token.role = user.role;
       }
+
+      // Re-fetch and FIX role from database if missing
+      if (!token.role && token.email) {
+        await dbConnect();
+        const dbUser = await User.findOne({ email: token.email });
+        if (dbUser) {
+          // If role is missing in DB, assign 'user' by default
+          if (!dbUser.role) {
+            dbUser.role = "user";
+            await dbUser.save();
+          }
+          token.role = dbUser.role;
+        }
+      }
+
       return token;
     },
     async session({ session, token }: any) {
       if (token) {
         session.user.id = token.id;
+        session.user.role = token.role;
       }
       return session;
     },
