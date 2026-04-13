@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Zap, Shield, BarChart3, Globe } from "lucide-react";
+import { siteContent } from "@/lib/siteContent";
 
 export default function Hero() {
   return (
@@ -21,7 +22,7 @@ export default function Hero() {
           className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-mauve-magic text-sm font-medium mb-8"
         >
           <SparkleIcon />
-          <span>The smartest way to share links</span>
+          <span>{siteContent.hero.label}</span>
         </motion.div>
 
         <motion.h1
@@ -30,8 +31,8 @@ export default function Hero() {
           transition={{ delay: 0.1, duration: 0.8 }}
           className="text-4xl sm:text-5xl lg:text-7xl font-extrabold text-white tracking-tight mb-6 leading-tight"
         >
-          Shorten Your Links.<br />
-          <span className="text-gradient">Track Your Success.</span>
+          {siteContent.hero.headline}<br />
+          <span className="text-gradient">{siteContent.hero.headlineAccent}</span>
         </motion.h1>
 
         <motion.p
@@ -40,8 +41,7 @@ export default function Hero() {
           transition={{ delay: 0.2, duration: 0.8 }}
           className="max-w-2xl mx-auto text-lg lg:text-xl text-white/60 mb-10"
         >
-          LinkPulse makes it easy to create, track, and manage your links. 
-          Get deep insights into your traffic without the complexity of traditional tools.
+          {siteContent.hero.description}
         </motion.p>
 
         <motion.div
@@ -51,40 +51,28 @@ export default function Hero() {
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <Link href="/signup" className="btn-primary flex items-center gap-2 group text-lg px-10 w-full sm:w-auto">
-            Get Started for Free
+            {siteContent.hero.primaryButton}
             <ArrowRight className="group-hover:translate-x-1 transition-transform" size={20} />
           </Link>
           <Link href="#features" className="px-10 py-3 rounded-xl border border-white/10 text-white font-semibold hover:bg-white/5 transition-all text-lg w-full sm:w-auto">
-            See Features
+            {siteContent.hero.secondaryButton}
           </Link>
         </motion.div>
 
         {/* key highlights */}
         <div className="mt-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <FeatureCard 
-            icon={<Zap className="text-yellow-400" />}
-            title="Lightning Fast"
-            desc="Global edge network for instant redirections everywhere."
-            delay={0.4}
-          />
-          <FeatureCard 
-            icon={<BarChart3 className="text-mauve-magic" />}
-            title="Smarter Stats"
-            desc="Know exactly who clicks your links and from where."
-            delay={0.5}
-          />
-          <FeatureCard 
-            icon={<Shield className="text-green-400" />}
-            title="Solid Security"
-            desc="Keep your brand's links safe and reliable 24/7."
-            delay={0.6}
-          />
-          <FeatureCard 
-            icon={<Globe className="text-blue-400" />}
-            title="Branded Domains"
-            desc="Connect your own domain to build trust with your audience."
-            delay={0.7}
-          />
+          {siteContent.hero.features.map((feature, index) => {
+          const Icon = [Zap, BarChart3, Shield, Globe][index];
+          return (
+            <FeatureCard
+              key={feature.title}
+              icon={<Icon className="text-mauve-magic" />}
+              title={feature.title}
+              desc={feature.desc}
+              delay={0.4 + index * 0.1}
+            />
+          );
+        })}
         </div>
       </div>
     </section>
